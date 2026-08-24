@@ -3,6 +3,7 @@ const input = document.getElementById("new-task-input");
 const list = document.getElementById("task-list");
 
 let tasks = [];
+let lastActedIndex = null;
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -18,6 +19,7 @@ list.addEventListener("change", (e) => {
   if (!li || e.target.type !== "checkbox") return;
   const index = Number(li.dataset.index);
   tasks[index].completed = e.target.checked;
+  lastActedIndex = index;
   renderTasks();
 });
 
@@ -25,6 +27,7 @@ list.addEventListener("click", (e) => {
   if (!e.target.matches(".delete-btn")) return;
   const li = e.target.closest("li");
   tasks.splice(Number(li.dataset.index), 1);
+  lastActedIndex = null;
   renderTasks();
 });
 
@@ -47,12 +50,14 @@ function renderTasks() {
 
     const deleteBtn = document.createElement("button");
     deleteBtn.className = "delete-btn";
-    deleteBtn.setAttribute("aria-label", "Delete");
+    deleteBtn.setAttribute("aria-label", `Delete ${task.description}`);
     deleteBtn.textContent = "\u{1F5D1}";
 
     li.append(checkbox, span, deleteBtn);
     list.appendChild(li);
   }
+  if (lastActedIndex !== null)
+    list.querySelector(`li[data-index="${lastActedIndex}"] input[type="checkbox"]`)?.focus();
 }
 
 renderTasks();
