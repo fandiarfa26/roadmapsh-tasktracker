@@ -1,0 +1,41 @@
+const form = document.getElementById("new-task-form");
+const input = document.getElementById("new-task-input");
+const list = document.getElementById("task-list");
+
+let tasks = [];
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const description = input.value.trim();
+  if (!description) return;
+  tasks.push({ description, completed: false });
+  input.value = "";
+  renderTasks();
+});
+
+function renderTasks() {
+  list.innerHTML = "";
+  const ordered = [...tasks]
+    .map((task, index) => ({ task, index }))
+    .sort((a, b) => Number(a.task.completed) - Number(b.task.completed));
+  for (const { task, index } of ordered) {
+    const li = document.createElement("li");
+    li.dataset.index = index;
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
+
+    const span = document.createElement("span");
+    span.textContent = task.description;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "delete-btn";
+    deleteBtn.textContent = "\u{1F5D1}";
+
+    li.append(checkbox, span, deleteBtn);
+    list.appendChild(li);
+  }
+}
+
+renderTasks();
