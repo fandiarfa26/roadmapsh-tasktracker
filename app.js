@@ -13,6 +13,14 @@ form.addEventListener("submit", (e) => {
   renderTasks();
 });
 
+list.addEventListener("change", (e) => {
+  const li = e.target.closest("li");
+  if (!li || e.target.type !== "checkbox") return;
+  const index = Number(li.dataset.index);
+  tasks[index].completed = e.target.checked;
+  renderTasks();
+});
+
 function renderTasks() {
   list.innerHTML = "";
   const ordered = [...tasks]
