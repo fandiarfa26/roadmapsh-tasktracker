@@ -21,6 +21,13 @@ list.addEventListener("change", (e) => {
   renderTasks();
 });
 
+list.addEventListener("click", (e) => {
+  if (!e.target.matches(".delete-btn")) return;
+  const li = e.target.closest("li");
+  tasks.splice(Number(li.dataset.index), 1);
+  renderTasks();
+});
+
 function renderTasks() {
   list.innerHTML = "";
   const ordered = [...tasks]
