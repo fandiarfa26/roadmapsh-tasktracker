@@ -21,6 +21,7 @@ function renderTasks() {
   for (const { task, index } of ordered) {
     const li = document.createElement("li");
     li.dataset.index = index;
+    if (task.completed) li.classList.add("completed");
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
@@ -31,6 +32,7 @@ function renderTasks() {
 
     const deleteBtn = document.createElement("button");
     deleteBtn.className = "delete-btn";
+    deleteBtn.setAttribute("aria-label", "Delete");
     deleteBtn.textContent = "\u{1F5D1}";
 
     li.append(checkbox, span, deleteBtn);
