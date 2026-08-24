@@ -11,6 +11,7 @@ form.addEventListener("submit", (e) => {
   if (!description) return;
   tasks.push({ description, completed: false });
   input.value = "";
+  lastActedIndex = null;
   renderTasks();
 });
 
